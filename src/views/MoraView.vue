@@ -37,6 +37,7 @@ const nextStoryEvent = ref(0)
 const preferredPace = ref("")
 
 function getValue(fieldName) {
+  if(!data.value.collectedData.some(l => l.includes(fieldName))) return "N/A"
   return data.value.collectedData.find(l => l.includes(fieldName)).split(": ")[1].slice(0,-1);
 }
 
@@ -86,7 +87,7 @@ const openFile = (ev) => {
     trapCount.value = getValue("trapCount");
     vistaCount.value = getValue("vistaCount");
     vortexCount.value = getValue("vortexCount");
-    lastStartedChapter.value = getValue("lastStartedChapter");
+    lastStartedChapter.value = getValue("LastStartedChapter");
     nextStoryEvent.value = getValue("nextStoryEvent");
     preferredPace.value = getValue("preferredPace");
   }
@@ -97,7 +98,7 @@ const openFile = (ev) => {
 <template>
   <a href="/">
     <div class="bg-gray-100 w-fit ml-10 mt-10 p-1 border border-gray-200 rounded-lg flex items-center justify-center
-                hover:bg-gray-300 hover:shadow-xl focus:bg-gray-300 hover:shadow-xl hover:transition-all
+                hover:bg-gray-300 focus:bg-gray-300 hover:shadow-xl hover:transition-all
                  focus:border-gray-300 active:bg-gray-500 active:text-white">
       <div>Go back home</div>
     </div>
@@ -106,8 +107,8 @@ const openFile = (ev) => {
   left-50 right-50" v-if="!isFileOpen">
       <div class="flex flex-col justify-between">
         <h2 class="text-4xl">Select a statistics file:</h2>
-        <input type="file" accept="application/json" class="bg-gray-100 rounded-lg border border-gray-200 rounded-md
-        m-2 p-2 hover:bg-gray-300 hover:shadow-xl focus:bg-gray-300 hover:shadow-xl hover:transition-all
+        <input type="file" accept="application/json" class="bg-gray-100 rounded-lg border border-gray-200
+        m-2 p-2 hover:bg-gray-300 hover:shadow-xl focus:bg-gray-300 hover:transition-all
                  focus:border-gray-300 active:bg-gray-500 active:text-white" @change="openFile">
       </div>
   </div>
